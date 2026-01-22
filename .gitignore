@@ -1,0 +1,16 @@
+# --- STM32 & IDE Specific ---
+.metadata/
+.settings/
+*.launch
+Debug/
+Release/
+
+# Build Artifacts
+*.elf
+*.bin
+*.hex
+*.list
+*.map
+
+# CubeMX Project
+.mxproject
