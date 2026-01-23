@@ -4,6 +4,6 @@
 
 ##산출물
 - System Overview
-- Function List
+- bom_v1
 - Block Diagram
 - Flow Chart
