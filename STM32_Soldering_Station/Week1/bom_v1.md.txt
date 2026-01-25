@@ -1,0 +1,23 @@
+1. MCU
+- STM32
+
+2. 온도 센서
+- K-Type Thermocouple + MAX6675
+
+3. 히터(가열부)
+- 세라믹 히터 (인두용)
+
+4. 히터 구동 소자
+- N-Channel MOSFET (예: IRLZ44N 계열)
+
+5. 온도 조절 입력 장치
+- 가변저항
+
+6. 디스플레이 모듈
+- OLED
+
+7. On/Off 스위치
+- 토글 스위치
+
+8. 상태 표시 LED
+- RED/ Green LED
