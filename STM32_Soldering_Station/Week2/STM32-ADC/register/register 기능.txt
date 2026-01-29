@@ -1,0 +1,6 @@
+ADC_CCR → 분주비
+ADC_CR1 → Resolution
+ADC_CR2 → ADON, CONT, SWSTART
+ADC_SMPRx → Sampling Time
+ADC_SQRx → 랭크, 채널 번호
+ADC_DR → 결과
