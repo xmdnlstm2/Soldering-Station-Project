@@ -1,0 +1,37 @@
+<흐름>
+Reset
+ ↓
+HAL_Init()          ← HAL, SysTick 초기화
+ ↓
+SystemClock_Config()← 클럭 설정
+ ↓
+MX_GPIO_Init()      ← PC0 Output 설정
+ ↓
+while(1)
+  └ PC0 ON/OFF 반복
+
+<GPIO 설정 요약>
+- Mode   : Output Push-Pull
+- Pull   : No Pull-up / Pull-down
+- Speed  : Low Speed
+- Output : BSRR 레지스터를 통한 Set / Reset 제어
+
+<레지스터 설정>
+GPIO port mode register -> GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+- MODER[1:0] = 01
+- OT0 = 0
+
+GPIO port output speed register -> GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW; 
+- OSPEEDR[1:0] = 00
+
+GPIO port pull-up/pull-down register -> GPIO_InitStruct.Pull = GPIO_NOPULL;
+- PUPDR[1:0] = 00
+
+GPIOx_BSRR -> HAL_GPIO_WritePin(GPIOC, GPIO_PIN_0, SET/RESET)
+- BS0 = 1/BR0 = 1
+
+<이해한 포인트>
+HAL 드라이버에서 GPIO 출력 제어 시 ODR 레지스터를 직접 수정하지 않고 BSRR을 사용한다.
+- BSx = 1 -> 해당 ODRx 비트가 1(High)
+- BRx = 1 -> 해당 ODRx 비트가 0(Low)
+BSRR에 값을 쓰면 ODR은 자동 반영된다.
