@@ -25,3 +25,7 @@ Resolution에 따라 Conversion Time이 결정된다.(12bit = 12.5cycles)
 Sampling Time이 높을수록 ADC 변환 속도는 느려지지만 정확도는 올라간다.
 ADC의 총 사이클 수 = Sampling Time + Conversion Time으로 결정된다.
 ADC 총 변환 시간 = (Sampling Time + Conversion Time)/ADC 클럭 주파수(Prescaler에 의해 결정)
+GPIOx_OTYPER - 무의미(출력용)
+GPIOx_OSPEEDR -  무의미(출력용)
+GPIOx_PUPDR = 00 (Pull-up/down 저항이 걸리면, 외부에서 들어오는 아날로그 전압과 전압 분배가 일어나서 실제 값이 왜곡)
+GPIOx_BSRR -  무의미(출력용)
